@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.entity.TntMinecartRenderer;
 import net.minecraft.client.renderer.entity.TntRenderer;
 import net.minecraft.client.renderer.entity.state.TntRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.function.Function;
@@ -37,7 +36,7 @@ public class BlastBlockEntityRenderer<T extends Bomb> extends EntityRenderer<T, 
         float fuse = state.fuseRemainingInTicks;
         if (state.fuseRemainingInTicks < 10) {
             float multiplier = 1 - state.fuseRemainingInTicks / 10;
-            multiplier = Mth.clamp(multiplier, 0, 1);
+            multiplier = Math.clamp(multiplier, 0, 1);
             multiplier *= multiplier;
             multiplier *= multiplier;
             float scale = 1 + multiplier * 0.3F;

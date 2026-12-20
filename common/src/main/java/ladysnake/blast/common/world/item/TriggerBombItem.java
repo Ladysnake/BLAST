@@ -1,14 +1,14 @@
 package ladysnake.blast.common.world.item;
 
-import ladysnake.blast.common.world.entity.projectile.throwableitemprojectile.Bomb;
+import ladysnake.blast.common.world.entity.projectile.throwableitemprojectile.TriggerBomb;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-public class TriggerBombItem extends BombItem {
-    public TriggerBombItem(Properties properties, EntityType<Bomb> type) {
+public class TriggerBombItem<T extends TriggerBomb> extends BombItem<T> {
+    public TriggerBombItem(Properties properties, EntityType<T> type) {
         super(properties, type);
     }
 

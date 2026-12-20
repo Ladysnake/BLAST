@@ -46,7 +46,7 @@ public class AmethystShard extends AbstractArrow {
 
     @Override
     protected SoundEvent getDefaultHitGroundSoundEvent() {
-        return SoundEvents.AMETHYST_CLUSTER_BREAK;
+        return SoundEvents.AMETHYST_CLUSTER.breakSound().get().value();
     }
 
     @Override

@@ -16,20 +16,18 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.DispenserBlock;
 
-public class BombItem extends Item implements ProjectileItem {
-    private final EntityType<Bomb> type;
+public class BombItem<T extends Bomb> extends Item implements ProjectileItem {
+    private final EntityType<T> type;
 
-    public BombItem(Properties properties, EntityType<Bomb> type) {
+    public BombItem(Properties properties, EntityType<T> type) {
         super(properties);
         this.type = type;
-        DispenserBlock.registerProjectileBehavior(this);
     }
 
     @Override
     public Projectile asProjectile(Level level, Position position, ItemStack itemStack, Direction direction) {
-        Bomb bomb = type.create(level, EntitySpawnReason.SPAWN_ITEM_USE);
+        T bomb = type.create(level, EntitySpawnReason.SPAWN_ITEM_USE);
         bomb.setItem(itemStack);
         bomb.setPos(position.x(), position.y(), position.z());
         return bomb;
@@ -41,14 +39,14 @@ public class BombItem extends Item implements ProjectileItem {
             for (int i = 0; i < user.getInventory().getContainerSize(); i++) {
                 ItemStack stack = user.getInventory().getItem(i);
                 Item item = stack.getItem();
-                if (item instanceof BombItem || item instanceof TriggerBombItem) {
+                if (item instanceof BombItem) {
                     user.getCooldowns().addCooldown(stack, 20);
                 }
             }
         }
         ItemStack stack = user.getItemInHand(hand);
         if (!level.isClientSide()) {
-            Bomb bomb = type.create(level, EntitySpawnReason.SPAWN_ITEM_USE);
+            T bomb = type.create(level, EntitySpawnReason.SPAWN_ITEM_USE);
             bomb.setItem(stack);
             bomb.shootFromRotation(user, user.getXRot(), user.getYRot(), 0.0F, 1.5F, 1.0F);
             bomb.setPosRaw(user.getX(), user.getY() + user.getEyeHeight() - 0.1, user.getZ());

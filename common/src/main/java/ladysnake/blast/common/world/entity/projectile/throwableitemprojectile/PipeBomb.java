@@ -92,7 +92,7 @@ public class PipeBomb extends AbstractArrow implements ItemSupplier {
 
     @Override
     protected SoundEvent getDefaultHitGroundSoundEvent() {
-        return SoundEvents.COPPER_HIT;
+        return SoundEvents.COPPER.hitSound().get().value();
     }
 
     @Override

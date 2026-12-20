@@ -16,14 +16,13 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.function.Function;
+
+import static moriyashiine.strawberrylib.api.module.SLibClientRegistries.registerEntityRenderer;
 
 @Environment(EnvType.CLIENT)
 public class BlastClient implements ClientModInitializer {
@@ -34,26 +33,34 @@ public class BlastClient implements ClientModInitializer {
     }
 
     private void initRenderers() {
-        registerItemEntityRenders(
-            BlastEntityTypes.BOMB, BlastEntityTypes.TRIGGER_BOMB,
-            BlastEntityTypes.GOLDEN_BOMB, BlastEntityTypes.GOLDEN_TRIGGER_BOMB,
-            BlastEntityTypes.DIAMOND_BOMB, BlastEntityTypes.DIAMOND_TRIGGER_BOMB,
-            BlastEntityTypes.NAVAL_MINE,
-            BlastEntityTypes.CONFETTI_BOMB, BlastEntityTypes.CONFETTI_TRIGGER_BOMB,
-            BlastEntityTypes.DIRT_BOMB, BlastEntityTypes.DIRT_TRIGGER_BOMB,
-            BlastEntityTypes.PEARL_BOMB, BlastEntityTypes.PEARL_TRIGGER_BOMB,
-            BlastEntityTypes.AMETHYST_BOMB, BlastEntityTypes.AMETHYST_TRIGGER_BOMB,
-            BlastEntityTypes.FROST_BOMB, BlastEntityTypes.FROST_TRIGGER_BOMB,
-            BlastEntityTypes.SLIME_BOMB, BlastEntityTypes.SLIME_TRIGGER_BOMB,
-            BlastEntityTypes.PIPE_BOMB
-        );
-        registerBlockEntityRender(BlastEntityTypes.GUNPOWDER_BLOCK, _ -> BlastBlocks.GUNPOWDER_BLOCK.defaultBlockState());
-        registerBlockEntityRender(BlastEntityTypes.STRIPMINER, Stripminer::getState);
-        registerBlockEntityRender(BlastEntityTypes.COLD_DIGGER, ColdDigger::getState);
-        registerBlockEntityRender(BlastEntityTypes.BONESBURRIER, _ -> BlastBlocks.BONESBURRIER.defaultBlockState());
+        registerEntityRenderer(BlastEntityTypes.BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.TRIGGER_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.GOLDEN_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.GOLDEN_TRIGGER_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.DIAMOND_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.DIAMOND_TRIGGER_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.NAVAL_MINE, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.CONFETTI_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.CONFETTI_TRIGGER_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.DIRT_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.DIRT_TRIGGER_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.PEARL_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.PEARL_TRIGGER_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.SLIME_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.SLIME_TRIGGER_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.AMETHYST_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.AMETHYST_TRIGGER_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.FROST_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.FROST_TRIGGER_BOMB, ThrownItemRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.PIPE_BOMB, ThrownItemRenderer::new);
 
-        EntityRenderers.register(BlastEntityTypes.AMETHYST_SHARD, AmethystShardRenderer::new);
-        EntityRenderers.register(BlastEntityTypes.ICICLE, IcicleRenderer::new);
+        registerBlockEntityRenderer(BlastEntityTypes.GUNPOWDER_BLOCK, _ -> BlastBlocks.GUNPOWDER_BLOCK.defaultBlockState());
+        registerBlockEntityRenderer(BlastEntityTypes.STRIPMINER, Stripminer::getState);
+        registerBlockEntityRenderer(BlastEntityTypes.COLD_DIGGER, ColdDigger::getState);
+        registerBlockEntityRenderer(BlastEntityTypes.BONESBURRIER, _ -> BlastBlocks.BONESBURRIER.defaultBlockState());
+
+        registerEntityRenderer(BlastEntityTypes.AMETHYST_SHARD, AmethystShardRenderer::new);
+        registerEntityRenderer(BlastEntityTypes.ICICLE, IcicleRenderer::new);
     }
 
     private void initParticles() {
@@ -64,18 +71,7 @@ public class BlastClient implements ClientModInitializer {
         ParticleProviderRegistry.getInstance().register(BlastParticleTypes.LANDING_FOLLY_RED_PAINT_DROP, FollyRedPaintParticle.LandingProvider::new);
     }
 
-    @SafeVarargs
-    private static void registerItemEntityRenders(EntityType<? extends ItemSupplier>... types) {
-        for (EntityType<? extends ItemSupplier> entityType : types) {
-            registerItemEntityRender(entityType);
-        }
-    }
-
-    private static <T extends Entity & ItemSupplier> void registerItemEntityRender(EntityType<T> type) {
-        EntityRenderers.register(type, ThrownItemRenderer::new);
-    }
-
-    private static <T extends Bomb> void registerBlockEntityRender(EntityType<T> type, Function<T, BlockState> stateGetter) {
-        EntityRenderers.register(type, ctx -> new BlastBlockEntityRenderer<>(ctx, stateGetter));
+    private static <T extends Bomb> void registerBlockEntityRenderer(EntityType<T> type, Function<T, BlockState> stateGetter) {
+        registerEntityRenderer(type, ctx -> new BlastBlockEntityRenderer<>(ctx, stateGetter));
     }
 }

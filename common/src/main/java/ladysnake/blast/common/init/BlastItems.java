@@ -2,10 +2,12 @@ package ladysnake.blast.common.init;
 
 import ladysnake.blast.common.references.BlastItemIds;
 import ladysnake.blast.common.world.entity.projectile.throwableitemprojectile.Bomb;
+import ladysnake.blast.common.world.entity.projectile.throwableitemprojectile.TriggerBomb;
 import ladysnake.blast.common.world.item.BombItem;
 import ladysnake.blast.common.world.item.PipeBombItem;
 import ladysnake.blast.common.world.item.TriggerBombItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.CreativeModeTab;
@@ -37,7 +39,7 @@ public class BlastItems {
     public static final Item AMETHYST_TRIGGER_BOMB = registerTriggerBomb(BlastItemIds.AMETHYST_TRIGGER_BOMB, BlastEntityTypes.AMETHYST_TRIGGER_BOMB, CreativeModeTabs.COMBAT);
     public static final Item FROST_BOMB = registerBomb(BlastItemIds.FROST_BOMB, BlastEntityTypes.FROST_BOMB, CreativeModeTabs.COMBAT);
     public static final Item FROST_TRIGGER_BOMB = registerTriggerBomb(BlastItemIds.FROST_TRIGGER_BOMB, BlastEntityTypes.FROST_TRIGGER_BOMB, CreativeModeTabs.COMBAT);
-    public static final Item PIPE_BOMB = register(BlastItemIds.PIPE_BOMB, PipeBombItem::new, properties().stacksTo(16), CreativeModeTabs.COMBAT);
+    public static final Item PIPE_BOMB = register(BlastItemIds.PIPE_BOMB, PipeBombItem::new, properties().stacksTo(16).dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE), CreativeModeTabs.COMBAT);
 
     public static Item register(ResourceKey<Item> key, Function<Item.Properties, Item> factory, Item.Properties properties, ResourceKey<CreativeModeTab> tab) {
         Item item = registerItem(key, factory, properties);
@@ -45,12 +47,12 @@ public class BlastItems {
         return item;
     }
 
-    private static Item registerBomb(ResourceKey<Item> key, EntityType<Bomb> type, ResourceKey<CreativeModeTab> tab) {
-        return register(key, properties -> new BombItem(properties, type), properties().stacksTo(16), tab);
+    private static <T extends Bomb> Item registerBomb(ResourceKey<Item> key, EntityType<T> type, ResourceKey<CreativeModeTab> tab) {
+        return register(key, properties -> new BombItem<>(properties, type), properties().stacksTo(16).dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE), tab);
     }
 
-    private static Item registerTriggerBomb(ResourceKey<Item> key, EntityType<Bomb> type, ResourceKey<CreativeModeTab> tab) {
-        return register(key, properties -> new TriggerBombItem(properties, type), properties().stacksTo(16), tab);
+    private static <T extends TriggerBomb> Item registerTriggerBomb(ResourceKey<Item> key, EntityType<T> type, ResourceKey<CreativeModeTab> tab) {
+        return register(key, properties -> new TriggerBombItem<>(properties, type), properties().stacksTo(16).dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE), tab);
     }
 
     public static void init() {

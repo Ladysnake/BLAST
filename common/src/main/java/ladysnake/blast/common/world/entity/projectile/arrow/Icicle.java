@@ -19,7 +19,7 @@ public class Icicle extends AmethystShard {
 
     @Override
     protected SoundEvent getDefaultHitGroundSoundEvent() {
-        return SoundEvents.GLASS_BREAK;
+        return SoundEvents.GLASS.breakSound().get().value();
     }
 
     @Override

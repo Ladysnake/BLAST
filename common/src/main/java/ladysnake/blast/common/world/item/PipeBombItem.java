@@ -19,13 +19,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.DispenserBlock;
 import org.jspecify.annotations.Nullable;
 
 public class PipeBombItem extends Item implements ProjectileItem {
     public PipeBombItem(Properties properties) {
         super(properties);
-        DispenserBlock.registerProjectileBehavior(this);
     }
 
     @Override

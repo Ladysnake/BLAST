@@ -17,24 +17,24 @@ import static moriyashiine.strawberrylib.api.module.SLibRegistries.registerEntit
 
 public class BlastEntityTypes {
     public static final EntityType<Bomb> BOMB = registerEntityType(BlastEntityTypeIds.BOMB, createBombEntityType(Bomb::new));
-    public static final EntityType<Bomb> TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.TRIGGER_BOMB, createBombEntityType(TriggerBomb::new));
-    public static final EntityType<Bomb> GOLDEN_BOMB = registerEntityType(BlastEntityTypeIds.GOLDEN_BOMB, createBombEntityType(GoldenBomb::new));
-    public static final EntityType<Bomb> GOLDEN_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.GOLDEN_TRIGGER_BOMB, createBombEntityType(GoldenTriggerBomb::new));
-    public static final EntityType<Bomb> DIAMOND_BOMB = registerEntityType(BlastEntityTypeIds.DIAMOND_BOMB, createBombEntityType(DiamondBomb::new));
-    public static final EntityType<Bomb> DIAMOND_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.DIAMOND_TRIGGER_BOMB, createBombEntityType(DiamondTriggerBomb::new));
-    public static final EntityType<Bomb> NAVAL_MINE = registerEntityType(BlastEntityTypeIds.NAVAL_MINE, createBombEntityType(NavalMine::new));
-    public static final EntityType<Bomb> CONFETTI_BOMB = registerEntityType(BlastEntityTypeIds.CONFETTI_BOMB, createBombEntityType(ConfettiBomb::new));
-    public static final EntityType<Bomb> CONFETTI_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.CONFETTI_TRIGGER_BOMB, createBombEntityType(ConfettiTriggerBomb::new));
-    public static final EntityType<Bomb> DIRT_BOMB = registerEntityType(BlastEntityTypeIds.DIRT_BOMB, createBombEntityType(DirtBomb::new));
-    public static final EntityType<Bomb> DIRT_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.DIRT_TRIGGER_BOMB, createBombEntityType(DirtTriggerBomb::new));
-    public static final EntityType<Bomb> PEARL_BOMB = registerEntityType(BlastEntityTypeIds.PEARL_BOMB, createBombEntityType(PearlBomb::new));
-    public static final EntityType<Bomb> PEARL_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.PEARL_TRIGGER_BOMB, createBombEntityType(PearlTriggerBomb::new));
-    public static final EntityType<Bomb> SLIME_BOMB = registerEntityType(BlastEntityTypeIds.SLIME_BOMB, createBombEntityType(SlimeBomb::new));
-    public static final EntityType<Bomb> SLIME_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.SLIME_TRIGGER_BOMB, createBombEntityType(SlimeTriggerBomb::new));
-    public static final EntityType<Bomb> AMETHYST_BOMB = registerEntityType(BlastEntityTypeIds.AMETHYST_BOMB, createBombEntityType(AmethystBomb::new));
-    public static final EntityType<Bomb> AMETHYST_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.AMETHYST_TRIGGER_BOMB, createBombEntityType(AmethystTriggerBomb::new));
-    public static final EntityType<Bomb> FROST_BOMB = registerEntityType(BlastEntityTypeIds.FROST_BOMB, createBombEntityType(FrostBomb::new));
-    public static final EntityType<Bomb> FROST_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.FROST_TRIGGER_BOMB, createBombEntityType(FrostTriggerBomb::new));
+    public static final EntityType<TriggerBomb> TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.TRIGGER_BOMB, createBombEntityType(TriggerBomb::new));
+    public static final EntityType<GoldenBomb> GOLDEN_BOMB = registerEntityType(BlastEntityTypeIds.GOLDEN_BOMB, createBombEntityType(GoldenBomb::new));
+    public static final EntityType<GoldenTriggerBomb> GOLDEN_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.GOLDEN_TRIGGER_BOMB, createBombEntityType(GoldenTriggerBomb::new));
+    public static final EntityType<DiamondBomb> DIAMOND_BOMB = registerEntityType(BlastEntityTypeIds.DIAMOND_BOMB, createBombEntityType(DiamondBomb::new));
+    public static final EntityType<DiamondTriggerBomb> DIAMOND_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.DIAMOND_TRIGGER_BOMB, createBombEntityType(DiamondTriggerBomb::new));
+    public static final EntityType<NavalMine> NAVAL_MINE = registerEntityType(BlastEntityTypeIds.NAVAL_MINE, createBombEntityType(NavalMine::new));
+    public static final EntityType<ConfettiBomb> CONFETTI_BOMB = registerEntityType(BlastEntityTypeIds.CONFETTI_BOMB, createBombEntityType(ConfettiBomb::new));
+    public static final EntityType<ConfettiTriggerBomb> CONFETTI_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.CONFETTI_TRIGGER_BOMB, createBombEntityType(ConfettiTriggerBomb::new));
+    public static final EntityType<DirtBomb> DIRT_BOMB = registerEntityType(BlastEntityTypeIds.DIRT_BOMB, createBombEntityType(DirtBomb::new));
+    public static final EntityType<DirtTriggerBomb> DIRT_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.DIRT_TRIGGER_BOMB, createBombEntityType(DirtTriggerBomb::new));
+    public static final EntityType<PearlBomb> PEARL_BOMB = registerEntityType(BlastEntityTypeIds.PEARL_BOMB, createBombEntityType(PearlBomb::new));
+    public static final EntityType<PearlTriggerBomb> PEARL_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.PEARL_TRIGGER_BOMB, createBombEntityType(PearlTriggerBomb::new));
+    public static final EntityType<SlimeBomb> SLIME_BOMB = registerEntityType(BlastEntityTypeIds.SLIME_BOMB, createBombEntityType(SlimeBomb::new));
+    public static final EntityType<SlimeTriggerBomb> SLIME_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.SLIME_TRIGGER_BOMB, createBombEntityType(SlimeTriggerBomb::new));
+    public static final EntityType<AmethystBomb> AMETHYST_BOMB = registerEntityType(BlastEntityTypeIds.AMETHYST_BOMB, createBombEntityType(AmethystBomb::new));
+    public static final EntityType<AmethystTriggerBomb> AMETHYST_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.AMETHYST_TRIGGER_BOMB, createBombEntityType(AmethystTriggerBomb::new));
+    public static final EntityType<FrostBomb> FROST_BOMB = registerEntityType(BlastEntityTypeIds.FROST_BOMB, createBombEntityType(FrostBomb::new));
+    public static final EntityType<FrostTriggerBomb> FROST_TRIGGER_BOMB = registerEntityType(BlastEntityTypeIds.FROST_TRIGGER_BOMB, createBombEntityType(FrostTriggerBomb::new));
     public static final EntityType<PipeBomb> PIPE_BOMB = registerEntityType(BlastEntityTypeIds.PIPE_BOMB, createBombEntityType(PipeBomb::new));
 
     public static final EntityType<Gunpowder> GUNPOWDER_BLOCK = registerEntityType(BlastEntityTypeIds.GUNPOWDER_BLOCK, EntityType.Builder.of(Gunpowder::new, MobCategory.MISC).sized(1, 1).clientTrackingRange(10).updateInterval(20));

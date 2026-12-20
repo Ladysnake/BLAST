@@ -39,7 +39,7 @@ public class FollyRedPaintBlock extends Block {
                 ItemStack toGive = ItemUtils.createFilledResult(stack, player, stack.getCraftingRemainder().create());
                 player.setItemInHand(hand, toGive);
             }
-            level.playSound(null, pos, SoundEvents.HONEY_BLOCK_PLACE, SoundSource.BLOCKS, 1.0f, 1.0f);
+            level.playSound(null, pos, SoundEvents.HONEY_BLOCK.placeSound().get(), SoundSource.BLOCKS, 1.0f, 1.0f);
             return InteractionResult.SUCCESS;
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
