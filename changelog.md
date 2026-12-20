@@ -1,4 +1,10 @@
 ------------------------------------------------------
+BLAST 1.14.2 - 26.3
+------------------------------------------------------
+- Update thanks to MoriyaShiine!
+    - Fix Pearl Bombs not Silk Touching blocks
+
+------------------------------------------------------
 BLAST 1.14.1 - 26.3
 ------------------------------------------------------
 - Update Italian translation (merges https://github.com/Ladysnake/BLAST/pull/69)
